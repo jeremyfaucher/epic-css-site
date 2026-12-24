@@ -50,5 +50,18 @@ description: Palette-based links and base, primary, and secondary buttons with c
 </div>{% endset %}
 {{ example(spacing, "Compact buttons and focus") }}
 <p>Primary fills use the existing deeper light-mode primary accent in both modes for readable white labels. Secondary text and outlines follow the current mode’s secondary accent. Customize them through the <a href="/docs/colors/#buttons">Colors and palettes guide</a>, then check text, borders, and focus outlines against their surroundings. A named palette pair does not guarantee accessible contrast.</p>
+<h2 id="mobile-navigation" class="fs-24 lh-32 mb-16">Mobile navigation</h2>
+<p class="mb-24">At 900px and below, the links move into a Menu button. Resize your browser to try it. Press Escape to close the menu and return focus to the button.</p>
+{% set mobileNav %}<nav class="mobile-nav flex flex-wrap items-center gap-16" aria-label="Example mobile navigation">
+  <button type="button" class="mobile-nav-toggle" aria-controls="demo-nav-links" aria-expanded="false" hidden>Menu</button>
+  <ul id="demo-nav-links" class="mobile-nav-links flex flex-wrap items-center gap-24 m-0 p-0 list-none">
+    <li><a href="/ui/">UI library</a></li>
+    <li><a href="/ui/buttons/" aria-current="page">Links and buttons</a></li>
+    <li><a href="/docs/">Docs</a></li>
+  </ul>
+</nav>{% endset %}
+{% set mobileNavScript %}{% include "../../assets/js/mobile-nav.js" %}{% endset %}
+{{ example(mobileNav, "Mobile navigation", mobileNavScript, collapsible=true) }}
+<p><a href="/docs/installation/#mobile-nav-setup">Enable mobile navigation in your Sass setup</a>. Copy the HTML and JavaScript, run the script after the markup loads, and give each menu its own list ID that matches its button’s <code>aria-controls</code>. The links remain visible without JavaScript.</p>
 </article>
 <script src="/assets/js/examples.js" defer></script>

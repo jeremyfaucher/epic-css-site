@@ -1,6 +1,7 @@
 <header class="wrapper">
-<nav class="container pt-24 mb-100 flex flex-wrap justify-between items-center gap-16">
-<ul class="flex flex-wrap items-center gap-24 m-0 p-0 list-none">
+<nav class="mobile-nav container pt-24 mb-100 flex flex-wrap justify-between items-center gap-16" aria-label="Primary">
+<button type="button" class="mobile-nav-toggle" aria-controls="primary-nav-links" aria-expanded="false" hidden>Menu</button>
+<ul id="primary-nav-links" class="mobile-nav-links flex flex-wrap items-center gap-24 m-0 p-0 list-none">
 <li role="listitem"><a href="/" class="{{ 'active' if tag == "home-page"}}">Epic CSS</a></li>
 <li role="listitem"><a href="/11ty-theme/" class="{{ 'active' if tag == "11ty-page"}}">11ty theme</a></li>
 <li role="listitem"><a href="/docs/installation/" class="{{ 'active' if docTopic == "installation"}}">Installation</a></li>

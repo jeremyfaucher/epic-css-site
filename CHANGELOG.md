@@ -8,6 +8,13 @@ Dates are UTC: npm publication dates through 0.14.0, then GitHub release publica
 
 ## [Unreleased]
 
+## [0.14.7] - 2026-12-24
+
+### Added
+
+- Optional Forms styles for native inputs, textareas, selects, checkbox and radio groups, fieldsets, and validation feedback. Set `$enable-forms: true` before importing Epic CSS. Forms uses the active palette and supports interaction-gated native validation and application-controlled feedback. The [Forms UI library](https://epiccss.com/ui/forms/) includes copyable controls and complete forms.
+- Optional mobile navigation component based on the Hina Solutions menu. Set `$enable-mobile-nav: true` before importing Epic CSS and use `$mobile-nav-breakpoint` to customize the 900px default. The packaged `src/components/mobile-nav.js` controls the dropdown, updates `aria-expanded`, and restores focus on Escape. Links remain available without JavaScript. The [Links and buttons demo](https://epiccss.com/ui/buttons/#mobile-navigation) includes copyable HTML and JavaScript.
+
 ## [0.14.6] - 2026-11-19
 
 ### Added
@@ -272,7 +279,8 @@ First version with source in this repository.
 
 First npm publication. The repository has no source or notes for this version.
 
-[Unreleased]: https://github.com/jeremyfaucher/epic-css/compare/v0.14.6...HEAD
+[Unreleased]: https://github.com/jeremyfaucher/epic-css/compare/v0.14.7...HEAD
+[0.14.7]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.7
 [0.14.6]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.6
 [0.14.6-cdn]: https://cdn.epiccss.com/0.14.6.css
 [0.14.5]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.5

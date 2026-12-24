@@ -174,7 +174,7 @@ body {
   font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.6rem;
-  color: var(--clr-body, #ffffff);
+  color: var(--clr-body, #eee9e6);
   margin: 0px;
 }
 
@@ -190,7 +190,7 @@ h1, h2, h3, h4, h5, h6 {
 
 a {
   text-decoration: none;
-  color: var(--clr-body, #ffffff);
+  color: var(--clr-body, #eee9e6);
 }
 
 p a:not(.btn):not(nav a),
@@ -269,7 +269,7 @@ ul.list-none {
 }
 
 main a {
-  color: var(--clr-body, #ffffff);
+  color: var(--clr-body, #eee9e6);
 }
 main a:hover {
   color: var(--clr-primary, #ff7956);
@@ -400,7 +400,7 @@ pre code {
 
 :root {
   --btn-primary-bg: #a93216;
-  --clr-body: #ffffff;
+  --clr-body: #eee9e6;
   --clr-body-bg: #000000;
   --clr-primary: #ff7956;
   --clr-primary-light: #ffb39d;
@@ -412,7 +412,7 @@ pre code {
 
 html[data-theme=dark] {
   color-scheme: dark;
-  --clr-body: #ffffff;
+  --clr-body: #eee9e6;
   --clr-body-bg: #000000;
   --clr-primary: #ff7956;
   --clr-primary-light: #ffb39d;
@@ -1864,5 +1864,58 @@ img.center {
 @media (min-width: 960px) {
   .mb-lg-0 {
     margin-bottom: 0;
+  }
+}
+.mobile-nav {
+  --mobile-nav-breakpoint: 900px;
+}
+
+.mobile-nav-toggle[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mobile-nav {
+    position: relative;
+  }
+  .mobile-nav > .mobile-nav-links {
+    order: 1;
+    width: 100%;
+    gap: 0.35rem 1rem;
+  }
+  .mobile-nav-toggle {
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--clr-secondary);
+    border-radius: 0.5rem;
+    background: var(--clr-body-bg);
+    color: var(--clr-body);
+    font: inherit;
+    cursor: pointer;
+  }
+  .mobile-nav-toggle:hover {
+    background: var(--clr-primary-bg);
+  }
+  .mobile-nav.is-ready > .mobile-nav-links {
+    display: none;
+  }
+  .mobile-nav.is-ready > .mobile-nav-links.is-open {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 10;
+    width: auto;
+    gap: 0;
+    padding: 0.6rem;
+    border: 1px solid var(--clr-secondary);
+    border-radius: 0.65rem;
+    background: var(--clr-body-bg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+  .mobile-nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.45rem;
   }
 }

@@ -1,0 +1,230 @@
+---
+layout: base.njk
+tag: ui-page
+title: Forms
+seoTitle: CSS form controls and validation examples
+description: Style native controls with optional Epic CSS Forms, then copy accessible form layouts and validation patterns.
+---
+{% from "ui-example.njk" import example %}
+<article>
+  <nav class="mb-24" aria-label="UI navigation"><a href="/ui/">UI library</a> / <a href="/ui/forms/" aria-current="page">Forms</a></nav>
+  <h1 class="fs-37 lh-37 mb-16">Forms</h1>
+  <p>Style native HTML controls, then use Epic CSS spacing, grid, and button utilities to lay out the form.</p>
+  <h2 id="setup" class="fs-24 lh-32 mt-32">Enable Forms</h2>
+  <p>Forms is an optional Sass component introduced in Epic CSS 0.14.7. Set <code>$enable-forms: true</code> before importing the library, then rebuild. The default CSS bundle excludes the component. <a href="/docs/installation/#forms-setup">See the Sass setup</a>.</p>
+  <p>Epic Light looks for literal classes in your source. Keep names such as <code>class="form-control"</code> in scanned <code>.html</code>, <code>.njk</code>, or <code>.md</code> markup. Change validation attributes at runtime while keeping the classes in the source. For generated class names, add representative markup to a scanned file or use the full build.</p>
+
+  <h2 id="controls" class="fs-24 lh-32 mt-32">Controls</h2>
+  <p>Use a visible label for each control. Give the control an ID, match the label’s <code>for</code> to that ID, and point <code>aria-describedby</code> to any help text. Match the input type to the information being requested.</p>
+  {% set controls %}<div class="grid grid-md-1fr-1fr gap-16">
+  <div class="flex flex-col gap-4">
+    <label for="control-name">Full name <span aria-hidden="true">(required)</span></label>
+    <input class="form-control" id="control-name" name="name" type="text" autocomplete="name" required>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-email">Email address</label>
+    <input class="form-control" id="control-email" name="email" type="email" autocomplete="email">
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-password">New password</label>
+    <input class="form-control" id="control-password" name="password" type="password" autocomplete="new-password" minlength="12" aria-describedby="control-password-help">
+    <small class="fs-14 lh-24" id="control-password-help">Use at least 12 characters.</small>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-number">Number of guests</label>
+    <input class="form-control" id="control-number" name="guests" type="number" min="1" max="8" value="1">
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-phone">Telephone</label>
+    <input class="form-control" id="control-phone" name="phone" type="tel" autocomplete="tel">
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-search">Search articles</label>
+    <input class="form-control" id="control-search" name="query" type="search">
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-date">Arrival date</label>
+    <input class="form-control" id="control-date" name="date" type="date">
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-time">Arrival time</label>
+    <input class="form-control" id="control-time" name="time" type="time">
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-topic">Topic</label>
+    <select class="form-control" id="control-topic" name="topic">
+      <option value="general">General question</option>
+      <option value="billing">Billing</option>
+    </select>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="control-notes">Notes</label>
+    <textarea class="form-control" id="control-notes" name="notes" rows="3"></textarea>
+  </div>
+</div>{% endset %}
+  {{ example(controls, "Text, date, time, select, and textarea controls", collapsible=true) }}
+
+  <h2 id="groups" class="fs-24 lh-32 mt-32">Groups and unavailable fields</h2>
+  <p>Use a fieldset and legend for related choices. Radios in a group share a <code>name</code>; each choice has its own ID and label. The label’s padding gives the whole row a larger touch target. Read-only text fields stay focusable and submit their value. Disabled fields are skipped by Tab and excluded from submission.</p>
+  {% set groups %}<div class="grid grid-md-1fr-1fr gap-16">
+  <fieldset class="form-fieldset m-0 p-16">
+    <legend class="px-8">Preferred contact</legend>
+    <label class="flex items-center gap-8 py-12" for="choice-email">
+      <input class="form-choice" id="choice-email" name="contact" type="radio" value="email" checked> Email
+    </label>
+    <label class="flex items-center gap-8 py-12" for="choice-phone">
+      <input class="form-choice" id="choice-phone" name="contact" type="radio" value="phone"> Telephone
+    </label>
+    <label class="flex items-center gap-8 py-12" for="choice-updates">
+      <input class="form-choice" id="choice-updates" name="updates" type="checkbox" value="yes"> Send me product updates
+    </label>
+    <label class="flex items-center gap-8 py-12" for="choice-sms">
+      <input class="form-choice" id="choice-sms" name="sms" type="checkbox" disabled> Text alerts (unavailable)
+    </label>
+  </fieldset>
+  <div class="flex flex-col gap-16">
+    <div class="flex flex-col gap-4">
+      <label for="state-reference">Reference number</label>
+      <input class="form-control" id="state-reference" name="reference" value="A-1042" readonly aria-describedby="state-reference-help">
+      <small class="fs-14 lh-24" id="state-reference-help">Assigned by your workspace.</small>
+    </div>
+    <div class="flex flex-col gap-4">
+      <label for="state-region">Region (unavailable)</label>
+      <select class="form-control" id="state-region" name="region" disabled>
+        <option>Select a region</option>
+      </select>
+    </div>
+  </div>
+</div>{% endset %}
+  {{ example(groups, "Radio buttons, checkboxes, read-only and disabled controls", collapsible=true) }}
+
+  <h2 id="validation" class="fs-24 lh-32 mt-32">Validation</h2>
+  <h3 class="fs-20 lh-24 mt-16">Native validation</h3>
+  <p>Start with HTML constraints such as <code>required</code>, <code>type="email"</code>, and <code>minlength</code>. Submit the empty form to see the browser’s error and focus behavior. Epic CSS uses <code>:user-invalid</code> and <code>:user-valid</code> to style fields when the browser considers them interacted with. The browser provides its own messages.</p>
+  {% set nativeValidation %}<form action="/validate" method="post" class="flex flex-col gap-16">
+  <div class="flex flex-col gap-4">
+    <label for="validation-email">Work email <span aria-hidden="true">(required)</span></label>
+    <input class="form-control" id="validation-email" name="email" type="email" autocomplete="email" required aria-describedby="validation-email-help">
+    <small class="fs-14 lh-24" id="validation-email-help">Use an address such as name@example.com.</small>
+  </div>
+  <div><button class="btn btn-primary" type="submit">Check email</button></div>
+</form>{% endset %}
+  {{ example(nativeValidation, "Native validation", collapsible=true) }}
+
+  <h3 class="fs-20 lh-24 mt-16">Application and server feedback</h3>
+  <p>After checking the value, set <code>aria-invalid="true"</code> on an invalid field and reference its visible error with <code>aria-describedby</code>. Set <code>data-state="valid"</code> for confirmed success. Use <code>data-state</code> on <code>form-message</code> for either message style. Clear the invalid attribute and remove the error ID from the description when the error resolves. For feedback inserted without moving focus, update a pre-existing live region such as <code>role="status"</code>.</p>
+  <p>These examples show a returned error and a confirmed success. Message text conveys the result. Set <code>--clr-error</code> and <code>--clr-success</code> in your theme for dedicated colors; otherwise Forms uses the secondary and primary accents. Check contrast against the chosen surfaces in both modes.</p>
+  {% set applicationValidation %}<div class="grid grid-md-1fr-1fr gap-16">
+  <div class="flex flex-col gap-4">
+    <label for="result-handle">Username</label>
+    <input class="form-control" id="result-handle" name="username" value="alex" autocomplete="username" aria-invalid="true" aria-describedby="result-handle-help result-handle-error">
+    <small class="fs-14 lh-24" id="result-handle-help">Use letters and numbers.</small>
+    <p class="form-message m-0 fs-14 lh-24" id="result-handle-error" data-state="invalid"><strong>Error:</strong> That username is taken. Choose another.</p>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="result-email">Email address</label>
+    <input class="form-control" id="result-email" name="email" type="email" value="alex@example.com" autocomplete="email" data-state="valid" aria-describedby="result-email-success">
+    <p class="form-message m-0 fs-14 lh-24" id="result-email-success" data-state="valid"><strong>Success:</strong> Email address verified.</p>
+  </div>
+</div>{% endset %}
+  {{ example(applicationValidation, "Application-controlled error and success", collapsible=true) }}
+
+  <h2 id="layouts" class="fs-24 lh-32 mt-32">Form layouts</h2>
+  <p>Stack fields with <code>flex flex-col gap-16</code>. For related fields that fit side by side, use <code>grid grid-md-1fr-1fr gap-16</code> to switch to two columns from 820px. Preview submissions stay on this page. Point each copied form’s <code>action</code> to your application’s endpoint.</p>
+
+  <h3 id="login" class="fs-20 lh-24 mt-16">Login</h3>
+  {% set login %}<form action="/login" method="post" class="flex flex-col gap-16">
+  <div class="flex flex-col gap-4">
+    <label for="login-email">Email <span aria-hidden="true">(required)</span></label>
+    <input class="form-control" id="login-email" name="email" type="email" autocomplete="username" required>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="login-password">Password <span aria-hidden="true">(required)</span></label>
+    <input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" required>
+  </div>
+  <label class="flex items-center gap-8 py-12" for="login-remember">
+    <input class="form-choice" id="login-remember" name="remember" type="checkbox" value="yes"> Keep me signed in
+  </label>
+  <div><button class="btn btn-primary" type="submit">Sign in</button></div>
+</form>{% endset %}
+  {{ example(login, "Login form", collapsible=true) }}
+
+  <h3 id="contact" class="fs-20 lh-24 mt-16">Contact</h3>
+  {% set contact %}<form action="/contact" method="post" class="flex flex-col gap-16">
+  <div class="grid grid-md-1fr-1fr gap-16">
+    <div class="flex flex-col gap-4">
+      <label for="contact-name">Name <span aria-hidden="true">(required)</span></label>
+      <input class="form-control" id="contact-name" name="name" autocomplete="name" required>
+    </div>
+    <div class="flex flex-col gap-4">
+      <label for="contact-email">Email <span aria-hidden="true">(required)</span></label>
+      <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" required>
+    </div>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="contact-topic">Topic</label>
+    <select class="form-control" id="contact-topic" name="topic">
+      <option value="general">General inquiry</option>
+      <option value="support">Support</option>
+    </select>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="contact-message">Message <span aria-hidden="true">(required)</span></label>
+    <textarea class="form-control" id="contact-message" name="message" rows="4" required></textarea>
+  </div>
+  <div><button class="btn btn-primary" type="submit">Send message</button></div>
+</form>{% endset %}
+  {{ example(contact, "Contact form", collapsible=true) }}
+
+  <h3 id="registration" class="fs-20 lh-24 mt-16">Registration</h3>
+  {% set registration %}<form action="/register" method="post" class="flex flex-col gap-16">
+  <div class="grid grid-md-1fr-1fr gap-16">
+    <div class="flex flex-col gap-4">
+      <label for="register-first">First name <span aria-hidden="true">(required)</span></label>
+      <input class="form-control" id="register-first" name="givenName" autocomplete="given-name" required>
+    </div>
+    <div class="flex flex-col gap-4">
+      <label for="register-last">Last name <span aria-hidden="true">(required)</span></label>
+      <input class="form-control" id="register-last" name="familyName" autocomplete="family-name" required>
+    </div>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="register-email">Email <span aria-hidden="true">(required)</span></label>
+    <input class="form-control" id="register-email" name="email" type="email" autocomplete="email" required>
+  </div>
+  <div class="flex flex-col gap-4">
+    <label for="register-password">Password <span aria-hidden="true">(required)</span></label>
+    <input class="form-control" id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" required aria-describedby="register-password-help">
+    <small class="fs-14 lh-24" id="register-password-help">Use at least 12 characters.</small>
+  </div>
+  <div><button class="btn btn-primary" type="submit">Create account</button></div>
+</form>{% endset %}
+  {{ example(registration, "Registration form", collapsible=true) }}
+
+  <h3 id="settings" class="fs-20 lh-24 mt-16">Account settings</h3>
+  {% set settings %}<form action="/account/settings" method="post" class="flex flex-col gap-16">
+  <div class="grid grid-md-1fr-1fr gap-16">
+    <div class="flex flex-col gap-4">
+      <label for="account-name">Display name <span aria-hidden="true">(required)</span></label>
+      <input class="form-control" id="account-name" name="displayName" autocomplete="nickname" value="Alex" required>
+    </div>
+    <div class="flex flex-col gap-4">
+      <label for="account-id">Account ID</label>
+      <input class="form-control" id="account-id" name="accountId" value="A-1042" readonly>
+    </div>
+  </div>
+  <fieldset class="form-fieldset m-0 p-16">
+    <legend class="px-8">Email frequency</legend>
+    <label class="flex items-center gap-8 py-12" for="account-weekly">
+      <input class="form-choice" id="account-weekly" name="frequency" type="radio" value="weekly" checked> Weekly summary
+    </label>
+    <label class="flex items-center gap-8 py-12" for="account-off">
+      <input class="form-choice" id="account-off" name="frequency" type="radio" value="off"> Off
+    </label>
+  </fieldset>
+  <div><button class="btn btn-primary" type="submit">Save preferences</button></div>
+</form>{% endset %}
+  {{ example(settings, "Account settings form", collapsible=true) }}
+</article>
+<script src="/assets/js/examples.js" defer></script>
+<script src="/assets/js/forms-preview.js" defer></script>

@@ -65,7 +65,11 @@ function checkTheme(output, css) {
   assert.equal(toggle.attr('aria-pressed'), 'true');
   const headerNav = home('header > nav');
   for (const name of ['flex', 'flex-wrap', 'justify-between', 'items-center', 'gap-16']) assert(headerNav.hasClass(name));
-  assert.equal(headerNav.children().first().prop('tagName'), 'UL', 'Navigation links stay first');
+  const menu = headerNav.children('.mobile-nav-toggle');
+  assert.equal(menu.prop('tagName'), 'BUTTON');
+  assert.equal(menu.attr('aria-expanded'), 'false');
+  assert(menu.is('[hidden]'));
+  assert.equal(menu.next().attr('id'), menu.attr('aria-controls'), 'Menu precedes the links it controls');
   assert.equal(headerNav.children().last().attr('data-theme-toggle'), '', 'Toggle is the separate right-hand flex item');
   assert.equal(headerNav.find('ul a').length, 5, 'All existing navigation links retained');
   for (const name of ['btn', 'clr-secondary', 'py-4', 'px-8']) assert(toggle.hasClass(name));

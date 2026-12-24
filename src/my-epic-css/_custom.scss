@@ -4,6 +4,14 @@
 $container-width: 1040px;
 $container-post-width: 900px;
 
+// Mobile navigation component. Set to false to keep the links in their inline layout.
+$enable-mobile-nav: true !default;
+$mobile-nav-breakpoint: 900px !default;
+@import "components/mobile-nav";
+
+// Enable Forms for the UI library examples.
+$enable-forms: true !default;
+
 // ============================================================================
 // LAYOUT / SIDEBAR WIDTH
 // ============================================================================

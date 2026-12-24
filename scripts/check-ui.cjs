@@ -39,12 +39,30 @@ module.exports = function checkUi(output) {
     rule.walkDecls('order', decl => { largeOrder = decl.value === '1'; });
   });
   assert.ok(largeOrder, 'Missing large image ordering utility');
-  for (const route of ['/ui/', '/ui/buttons/', '/ui/cards/', '/ui/sliders/', '/ui/heroes/', '/ui/layouts/', '/ui/icons/']) {
+  for (const route of ['/ui/', '/ui/buttons/', '/ui/cards/', '/ui/sliders/', '/ui/heroes/', '/ui/layouts/', '/ui/icons/', '/ui/forms/']) {
     const $ = cheerio.load(fs.readFileSync(path.join(output, route, 'index.html'), 'utf8'));
     assert.equal($('head style').first().text().trim(), core, route + ': missing compiled Epic CSS');
     assert.ok(!$('head style').text().includes('.docs-layout'), route + ': unexpected docs decoration');
     assert.equal($('h1').length, 1, route + ': expected one page heading');
     assert.equal($('header a.active').attr('href'), '/ui/');
+    if (route === '/ui/forms/') {
+      const previews = $('[data-example-preview]');
+      const ids = $('[id]').map((_, element) => element.attribs.id).get();
+      assert.equal(ids.length, new Set(ids).size, 'Form control IDs must be unique');
+      assert.equal(previews.length, 8, 'Forms page must render all control and layout examples');
+      assert.equal(previews.find('form[method="post"] button[type="submit"]').length, 5);
+      previews.find('input, select, textarea').each((_, element) => {
+        const id = $(element).attr('id');
+        assert.ok(id && previews.find(`label[for="${id}"]`).length === 1, `Missing label for ${id}`);
+        for (const description of ($(element).attr('aria-describedby') || '').split(/\s+/).filter(Boolean)) {
+          assert.ok(previews.find(`#${description}`).text().trim(), `Missing description ${description}`);
+        }
+      });
+      for (const state of [':focus-visible', ':user-invalid', ':user-valid', 'aria-invalid', 'data-state']) {
+        assert.ok(selectors.some(selector => selector.includes('.form-control') && selector.includes(state)), `Epic Light stripped Forms state ${state}`);
+      }
+      assert.ok(fs.existsSync(path.join(output, 'assets/js/forms-preview.js')));
+    }
     if (route === '/ui/sliders/') {
       const underlineSelectors = [];
       postcss.parse(core).walkRules(rule => {
@@ -92,9 +110,14 @@ module.exports = function checkUi(output) {
       const snippet = cheerio.load(example.find('pre code.language-html').text().trim(), null, false);
       assert.equal(normalize(example.find('[data-example-preview]').html()), normalize(snippet.html()), 'UI preview/code mismatch');
       assert.ok(example.find('pre code .token').length, 'Missing highlighted UI snippet');
-      assert.equal(example.find('[data-copy-example]').length, route === '/ui/sliders/' ? 2 : 1);
+      const isMobileNav = route === '/ui/buttons/' && example.attr('aria-label') === 'Mobile navigation';
+      assert.equal(example.find('[data-copy-example]').length, route === '/ui/sliders/' || isMobileNav ? 2 : 1);
       assert.equal(example.find('[data-copy-feedback][role="status"]').length, 1);
       const preview = example.find('[data-example-preview]');
+      if (route === '/ui/forms/') {
+        assert.equal(preview.find('script, style, [style]').length, 0);
+        return;
+      }
       if (route === '/ui/icons/') {
         const icons = preview.find('svg');
         assert.ok(icons.length, 'Icon example must contain SVG previews');
@@ -110,7 +133,16 @@ module.exports = function checkUi(output) {
         return;
       }
       if (route === '/ui/buttons/') {
-        if (['Link in nav', 'Link in paragraph', 'Link by itself'].includes(example.attr('aria-label'))) {
+        if (isMobileNav) {
+          const toggle = preview.find('.mobile-nav-toggle[hidden][aria-expanded="false"]');
+          assert.equal(toggle.length, 1);
+          const links = preview.find('.mobile-nav-links');
+          assert.equal(links.attr('id'), toggle.attr('aria-controls'));
+          assert.equal($('[id]').toArray().filter(element => $(element).attr('id') === links.attr('id')).length, 1);
+          assert.ok(links.find('a[href]').length >= 2);
+          const script = fs.readFileSync(path.join(output, 'assets/js/mobile-nav.js'), 'utf8');
+          assert.equal(example.find('pre code.language-javascript').text().trim().replace(/\r\n/g, '\n'), script.trim().replace(/\r\n/g, '\n'));
+        } else if (['Link in nav', 'Link in paragraph', 'Link by itself'].includes(example.attr('aria-label'))) {
           assert.ok(preview.find('a[href]').length >= 1, 'Link examples have real destinations');
         } else assert.ok(preview.find('.btn').length >= 2);
         assert.equal(preview.find('a:not([href]), a[disabled], button:not([type="button"])').length, 0);

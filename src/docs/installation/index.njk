@@ -12,7 +12,7 @@ docTopic: installation
 {% set cdnVersions = ["0.14.6", "0.14.5", "0.14.4", "0.14.2", "0.14.1"] %}
 {% set cdnBase = "https://cdn.epiccss.com/" %}
 {% set latestCdnVersion = cdnVersions[0] %}
-<p>Add this stylesheet link to your page's <code>&lt;head&gt;</code> to load the latest full Epic CSS library ({{ latestCdnVersion }}) without a build step:</p>
+<p>Add this stylesheet link to your page's <code>&lt;head&gt;</code> to load the latest Epic CSS build available on the CDN ({{ latestCdnVersion }}) without a build step.</p>
 <pre><code class="language-html">&lt;link
   rel="stylesheet"
   href="{{ cdnBase }}{{ latestCdnVersion }}.css"
@@ -40,6 +40,21 @@ docTopic: installation
 <pre><code class="language-scss">// src/my-epic-css/index.scss
 @import "../../node_modules/epic-css/src/index";</code></pre>
 <p>To customize the palette, import your own <code>custom</code> partial before the library. See <a href="/docs/colors/">Colors and palettes</a>.</p>
+<h3 id="mobile-nav-setup">Enable mobile navigation</h3>
+<p>Epic CSS 0.14.7 introduced optional mobile navigation. Epic CSS Site enables it in <code>src/my-epic-css/_custom.scss</code>, just below the container width settings. To enable it in your own project, add this to <code>src/my-epic-css/_custom.scss</code>.</p>
+<pre><code class="language-scss">// src/my-epic-css/_custom.scss
+$enable-mobile-nav: true;
+$mobile-nav-breakpoint: 900px;</code></pre>
+<p>The breakpoint defaults to 900px. In <code>src/my-epic-css/index.scss</code>, import <code>custom</code> before the library so Sass picks up your settings.</p>
+<pre><code class="language-scss">// src/my-epic-css/index.scss
+@import "custom";
+@import "../../node_modules/epic-css/src/index";</code></pre>
+<p><a href="#compile">Rebuild your Sass</a>, then use the <a href="/ui/buttons/#mobile-navigation">mobile navigation example</a> to add the HTML and JavaScript. Load the script after the markup or with <code>defer</code>.</p>
+<h3 id="forms-setup">Enable Forms</h3>
+<p>Forms is an optional Sass component introduced in Epic CSS 0.14.7. Set the flag before the library import, either in your custom partial or in your Sass entry point.</p>
+<pre><code class="language-scss">$enable-forms: true;
+@import "../../node_modules/epic-css/src/index";</code></pre>
+<p>With selective imports, load <code>variables</code> and your palette first, then import <code>components/forms</code> with the same flag. <a href="#compile">Rebuild your Sass</a> and copy markup from the <a href="/ui/forms/">Forms UI library</a>. For Epic Light, keep the component classes literal in scanned markup.</p>
 <h2 id="compile">Compile full CSS</h2>
 <pre><code class="language-bash">npx --no-install sass src/my-epic-css/index.scss src/_includes/style.css</code></pre>
 <p>Make sure the output folder exists. For a conventional site, choose a public CSS output path and load it with a stylesheet link. The Eleventy starter instead minifies and embeds <code>src/_includes/style.css</code> in its base template. A one-time full compile is enough to start using <a href="/docs/flexbox/">Flexbox</a>, <a href="/docs/grid/">Grid</a>, and <a href="/docs/colors/">Colors</a>.</p>
