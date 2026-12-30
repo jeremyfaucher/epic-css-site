@@ -94,7 +94,7 @@ npm run epic-light</code></pre>
 <p>Run them sequentially from the project root. Rebuild pre-light after changing Sass. The full-build copy uses <code>style.css</code>; the filter honors the configured output filename. A missing or empty pre-light file is not a useful baseline.</p>
 <h2 id="source-coverage">Source coverage</h2>
 <p>The generated CSS can be used in WordPress, PHP, and other sites. The current light script scans files ending in <code>.html</code>, <code>.njk</code>, and <code>.md</code> beneath the configured source directory. It does not currently scan <code>.php</code> files or evaluate template code. For a PHP-based site, full CSS works independently of that scan; verify filtering against the actual HTML source or output you choose to scan.</p>
-<p>The filter uses substring matches, retains whole matching media blocks, and does not provide a configured safelist. Dynamically assembled classes and other at-rule structures need careful checking. Preview your affected pages and responsive layouts after filtering; a successful build alone does not prove every dynamic state was retained.</p>
+<p>The filter uses substring matches and keeps matching media blocks intact. Starting with 0.15.0, it recognizes classes separated by HTML whitespace and retains CSS groups in source order. Dynamically generated classes still need representative markup because there is no configured safelist. Preview affected pages and responsive layouts after filtering.</p>
 <h2 id="consumer-build">Build the maintained site or starter</h2>
 <p>Stop the watchers first:</p>
 <pre><code class="language-bash">npm run validate

@@ -6,7 +6,13 @@ This file is the source of truth for release notes. The Epic CSS site keeps an i
 
 Dates are UTC: npm publication dates through 0.14.0, then GitHub release publication dates, which trigger the npm publish workflow. Entries before 0.14.1 were reconstructed in November 2026 from this repository's commits and the npm version list. Where npm versions have no matching commit, the entry says so rather than guessing. Version 0.8.0 was never published.
 
-## [Unreleased]
+## [Unreleased] - 0.15.0
+
+### Fixed
+
+- Increase primary button label contrast in the default palette while retaining the primary accent for links and focus outlines.
+- Epic Light recognizes class names separated by HTML whitespace, including line breaks and tabs.
+- Epic Light keeps retained CSS in source order and preserves at-rule groups, including responsive blocks and cascade layers.
 
 ## [0.14.7] - 2026-12-24
 

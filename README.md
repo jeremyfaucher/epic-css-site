@@ -86,7 +86,7 @@ Spacing tokens (`$spacer` and `$spacers`) live in the centralized `_variables.sc
 
 Pre-light is the whole compiled stylesheet from the selected library Sass imports. The light command compares literal source class attributes against it and writes a filtered version. Both paths use [epicConfig.js](epicConfig.js). The legacy `epic-build` and `epic-light` commands remain available; the full-build copy hardcodes `style.css`, while the filter honors `outputFileName`.
 
-The current scanner reads `.html`, `.njk`, and `.md`; it does not evaluate templates or directly scan `.php`. Generated CSS can be used in PHP and WordPress independently of that scanner. It uses substring selector matching, keeps whole matching media blocks, changes rule ordering, and has no configured safelist. Check dynamic states and responsive layouts after filtering. The docs deliberately describe current output, including the grid minimum widths and existing sidebar-breakpoint behavior, rather than adding utilities to hide gaps.
+The scanner reads `.html`, `.njk`, and `.md` and does not evaluate templates or directly scan `.php`. Generated CSS can be used in PHP and WordPress. The 0.15.0 filter recognizes HTML whitespace and retains matching media blocks and other at-rule groups in source order. It still uses substring selector matching and has no configured safelist. Check dynamic states and responsive layouts after filtering.
 
 Old `/docs/#flexbox`, `#grid`, and `#colors` links redirect client-side to separate topic pages; the overview supplies normal links without JavaScript. Desktop docs navigation is sticky and mobile links wrap. Example tile decoration is site-specific and is distinguished from the utility classes being taught.
 
