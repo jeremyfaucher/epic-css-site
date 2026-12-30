@@ -1,4 +1,4 @@
-<div class="wrapper">
+<div class="wrapper mb-100">
 <article class="container">
 <section class="mb-100">
 <p class="text-center fs-96 lh-96 fw-700 mb-24">Epic CSS</p>
