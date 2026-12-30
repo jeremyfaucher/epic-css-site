@@ -17,6 +17,7 @@
 </div>
 </div>
 </section>
+</article>
 
 <iframe
   src="/interactive-demo/index.html"
@@ -27,5 +28,4 @@
   data-interactive-tour
   style="display: block; border: 0; border-radius: 12px;"
 ></iframe>
-</article>
 </div>

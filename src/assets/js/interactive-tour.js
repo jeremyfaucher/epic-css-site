@@ -11,9 +11,9 @@
 
       // Reserve page scrolling for the parent. The code editor keeps its own scroll area.
       frameDocument.documentElement.style.overflowY = 'hidden';
-      // The homepage supplies the spacing above and below the embedded tour.
-      content.style.paddingTop = '0';
-      content.style.paddingBottom = '0';
+      // The homepage wrapper supplies the embedded tour's gutters and spacing.
+      content.style.maxWidth = 'none';
+      content.style.padding = '0';
 
       function resize() {
         // The shell includes its padding and can shrink independently of the iframe viewport.
