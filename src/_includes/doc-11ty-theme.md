@@ -1,79 +1,33 @@
-<p>The Epic CSS 11ty theme is a high performance starter blog theme. It uses the Epic CSS utility-first UI library making it light weight and easy to manage.</p>
+<section aria-labelledby="starter-customize">
+<h2 class="fs-32 lh-32 mb-16" id="starter-customize">Customize the starter</h2>
+<div class="grid grid-md-1fr-1fr gap-40">
+<section aria-labelledby="starter-sass">
+<h3 class="fs-20 lh-24 mb-8" id="starter-sass">Set up your styles</h3>
 
-<p><a href="https://epic-css-11ty-theme.netlify.app/" target="_blank" rel="noopener">Epic CSS 11ty theme demo site.</a></p>
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/S8_Dej5rRe4?si=su_pGJBE6utsbMad" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-<h2>Features</h2>
-
-<ul>
-<li>Out of the box it <a href="https://pagespeed.web.dev/analysis/https-epic-css-11ty-theme-netlify-app/lzi2towjuf?form_factor=mobile" target="_blank" rel="noopener">scores all 100's on the Lighthouse</a> - performance, accessibility, best practices and SEO. You can also see the day to day testing over at <a href="https://eleventy-starters--speedlify.netlify.app/eleventy-starters/" target="_blank" rel="noopener">speedlify:eleventy-starters</a> leader board.</li>
-<li>Ready to go blog loop with SEO friendly URLs and an all in one place to manage title's and description's for SEO.</li>
-<li>Fully responsive using CSS Grid and Flexbox.</li>
-<li>Integrated with the Epic CSS Sass utility first UI library, making it easy to scale, change layouts and colors.</li>
-</ul>
-
-<p><a href="https://github.com/jeremyfaucher/epic-css-11ty-theme" target="_blank" rel="noopener">Download/clone Epic CSS 11ty theme from Github</a> by follow the below instructions.</p>
-
-<h2>Clone and run the Epic CSS 11ty theme</h2>
-
-1. Make a project directory and navigate to it if you don't already have one.
-
-    ```sh
-    mkdir my-blog-name
-    cd my-blog-project
-    ```
-2. From your new directory folder clone the [Epic CSS 11ty Theme](https://github.com/jeremyfaucher/epic-css-11ty-theme) from GitHub.
-
-    ```sh
-    git clone https://github.com/jeremyfaucher/epic-css-11ty-theme.git
-    cd epic-css-11ty-theme
-    ```
-
-3. Install dependencies
-
-    ```sh
-    npm install
-    ```
-4. Run Eleventy to start the server and follow to the localhost URL http://localhost:8080/.
-
-    ```sh
-    npm run start
-    ```
-
-    The `npm run start` command will fire up `eleventy --serve` and watch for any changes to your files. Changes will be auto updated in the browser for fast iterating.
-
-    You will see a folder named `my-epic-css` with and index.scss file in `src` folder, where you can customize your Epic CSS integration.
-
-<h2 class="fs-32 lh-32">Connect Your Folder Structure to Epic CSS</h2>
-
-To configure your Epic CSS setup, you'll need to update the `epicConfig.js` file located in your Epic CSS 11ty theme project root folder. This file defines how your project connects to your Epic CSS theme and where the generated CSS file will be saved.
+Edit `src/my-epic-css/_custom.scss` to change your Sass settings. The Sass entry point is `src/my-epic-css/index.scss`. If you move your source or stylesheet, update `epicConfig.js` in the project root:
 
 ```js
 module.exports = {
-    // The source directory where your HTML, Nunjucks, or PHP files are located, relative to the project root.
-    projectDir: './src',
-
-    // The directory where your Epic CSS theme files are located, relative to the project root.
-    epicThemeDir: './src/my-epic-css',
-
-    // The output directory for your generated CSS file, relative to the project root.
-    projectStyleDir: './src/_includes',
-
-    // The name of the generated CSS file.
-    outputFileName: 'style.css'
+  projectDir: './src',
+  epicThemeDir: './src/my-epic-css',
+  projectStyleDir: './src/_includes',
+  outputFileName: 'style.css'
 };
 ```
 
-In the package.json file you will see the `epic-build` and `epic-light` commands. These are to update the pre-light.css file, and output a light version of the style.css file.
+</section>
+<section aria-labelledby="starter-build">
+<h3 class="fs-20 lh-24 mb-8" id="starter-build">Build a smaller stylesheet</h3>
 
-```js
-"epic-build": "node ./node_modules/epic-css/src/epic-build.js",
-"epic-light": "node ./node_modules/epic-css/src/epic-light.js"
+Use the full stylesheet during development. For an optional smaller production stylesheet, run these scripts from the project root:
+
+```sh
+npm run epic-build
+npm run epic-light
 ```
 
-3. Run `npm run epic-build` to update the pre-light.css file to your project, that the `epic-light` command can use to compare to your project file results.
+`epic-build` compiles the full `pre-light.css`. `epic-light` scans your source and writes a filtered `style.css`. See the [Epic Light build guide](/docs/installation/#light-build) for details.
 
-4. Then run `npm run epic-light` to search your project files from the `projectDir` and filter out the found classes against pre-light.css class, then build a lightened version of your project style.css.
-
-This will take the current Epic CSS UI library from 1426 lines of CSS down to only 303 lines of CSS for the Epic CSS 11ty theme. This gives you access to all the UI library styles during development and publishing only the styles you use in your project for production.
+</section>
+</div>
+</section>

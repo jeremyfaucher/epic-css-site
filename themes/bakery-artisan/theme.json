@@ -1,0 +1,13 @@
+{
+  "id": "bakery-artisan",
+  "name": "Artisan Bakery",
+  "description": "A warm, editorial one-page website for an independent bakery, with a seasonal menu and clear visit details.",
+  "category": { "id": "bakeries", "name": "Bakeries" },
+  "style": { "id": "warm-editorial", "name": "Warm editorial" },
+  "epicCssVersion": "0.14.7",
+  "version": "1.0.0",
+  "features": ["Responsive one-page layout", "Seasonal product menu", "Hours, location and contact", "Local photography", "AI customization guide"],
+  "preview": { "file": "assets/images/hearth.jpg", "alt": "Hand-scored sourdough on a dark bakery worktable" },
+  "demo": "/themes/demos/bakery-artisan/",
+  "download": "/assets/downloads/bakery-artisan-1.0.0.zip"
+}

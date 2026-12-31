@@ -1,0 +1,46 @@
+:root {
+  --paper: #f8f1e4;
+  --ink: #2e211a;
+  --accent: #87351f;
+  --line: #d7c7b5;
+  --display: Georgia, "Times New Roman", serif;
+}
+
+body { line-height: 1.55; }
+h1, h2, h3, .wordmark { font-family: var(--display); }
+h1, h2 { line-height: .98; letter-spacing: -.045em; }
+h1 { font-size: clamp(3.05rem, 6.2vw, 5.1rem); }
+h1 em { color: var(--accent); font-weight: 400; }
+h2 { font-size: clamp(2.6rem, 5vw, 4.7rem); }
+h3 { font-size: 1.5rem; line-height: 1.2; }
+.masthead { border-bottom: 1px solid var(--line); }
+.wordmark { font-weight: 700; font-size: 1.45rem; letter-spacing: -.045em; }
+.wordmark span, .eyebrow, .price { color: var(--accent); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.skip-link { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; transform: translateY(-200%); background: var(--paper); padding: .75rem; }
+.skip-link:focus { transform: none; }
+.hero, .menu, .story, .visit { padding-block: clamp(2.75rem, 7vw, 6.5rem); }
+.hero { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+.hero-grid { gap: clamp(1.75rem, 5vw, 5rem); align-items: center; }
+.hero-description { max-width: 44ch; font-size: 1.125rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 750; line-height: 1.4; }
+.hero-photo { background: #503a29; border-radius: .75rem; overflow: hidden; }
+.hero-photo img, .product img { display: block; width: 100%; height: auto; object-fit: cover; }
+.hero-photo img { aspect-ratio: 4 / 4.7; }
+.hero-photo figcaption { background: #38281e; color: #fbf3e6; padding: .65rem 1rem; font-size: .8rem; }
+.product img { aspect-ratio: 4 / 3; background: #e5d7c5; }
+.product p { margin: .5rem 0 0; }
+.price { font-weight: 700; }
+.text-link { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.menu { background: #fffaf1; }
+.story { background: #ead8bc; }
+.highlights li { border-top: 1px solid #bca68a; padding-block: .55rem; }
+.visit { background: #30221c; color: #fbf3e6; }
+.visit :is(a, .eyebrow) { color: #fbf3e6; }
+.visit a:hover { color: #f2c6a7; }
+.visit a:focus-visible { outline-color: #fbf3e6; }
+.hours { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem 1rem; max-width: 24rem; }
+.hours dd { margin: 0; }
+address { font-style: normal; }
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer p { font-size: .875rem; }

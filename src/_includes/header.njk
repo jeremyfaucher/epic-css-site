@@ -3,10 +3,18 @@
 <button type="button" class="mobile-nav-toggle" aria-controls="primary-nav-links" aria-expanded="false" hidden>Menu</button>
 <ul id="primary-nav-links" class="mobile-nav-links flex flex-wrap items-center gap-24 m-0 p-0 list-none">
 <li role="listitem"><a href="/" class="{{ 'active' if tag == "home-page"}}">Epic CSS</a></li>
-<li role="listitem"><a href="/11ty-theme/" class="{{ 'active' if tag == "11ty-page"}}">11ty theme</a></li>
 <li role="listitem"><a href="/docs/installation/" class="{{ 'active' if docTopic == "installation"}}">Installation</a></li>
 <li role="listitem"><a href="/docs/" class="{{ 'active' if tag == "docs-page"}}">Docs</a></li>
 <li role="listitem"><a href="/ui/" class="{{ 'active' if tag == "ui-page"}}">UI</a></li>
+<li>
+<details class="nav-menu" data-nav-menu>
+<summary{% if tag == '11ty-page' or tag == 'themes-page' %} class="active"{% endif %}>Themes</summary>
+<ul class="nav-menu-links list-none m-0 p-0">
+<li><a href="/11ty-theme/"{% if tag == '11ty-page' %} class="active"{% endif %}{% if page.url == '/11ty-theme/' %} aria-current="page"{% endif %}>11ty Theme</a></li>
+<li><a href="/themes/"{% if tag == 'themes-page' %} class="active"{% endif %}{% if page.url == '/themes/' %} aria-current="page"{% endif %}>AI-Ready HTML Themes</a></li>
+</ul>
+</details>
+</li>
 {# <li role="listitem"><a href="ui=library/" class="{{ 'active' if tag == "ui-library"}}">UI library</a></li>
 <li role="listitem"><a href="prototypes/" class="{{ 'active' if tag == "ui-library"}}">Prototypes</a></li> #}
 </ul>

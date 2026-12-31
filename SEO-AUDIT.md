@@ -42,8 +42,8 @@ Descriptions remain page-specific; title/description lengths are not treated as 
 
 | Route | Title | Meta description |
 | --- | --- | --- |
-| / | Epic CSS - Utility-first CSS library | Build responsive layouts with Epic CSS utilities for spacing, typography, and color. Explore copyable examples, Sass customization, and the Eleventy starter theme. |
-| /11ty-theme/ | Eleventy blog starter theme - Epic CSS | Start an Eleventy blog with Epic CSS utilities, responsive layouts, and customizable Sass colors. Preview the theme and follow the setup guide. |
+| / | Epic CSS - Utility-first CSS library | Build responsive layouts with Epic CSS utilities for spacing, typography, and color. Explore copyable examples, Sass customization, the 11ty Theme, and AI-Ready HTML Themes. |
+| /11ty-theme/ | 11ty Theme: Eleventy blog starter - Epic CSS | Start an Eleventy blog with Epic CSS utilities, responsive layouts, and customizable Sass colors. Preview the 11ty Theme and follow the setup guide. |
 | /docs/ | CSS utility documentation - Epic CSS | Install Epic CSS and learn its existing layout and color utilities. |
 | /docs/changelog/ | Package changelog - Epic CSS | Release history for the epic-css package, newest first, with dates and changes for each version. |
 | /docs/colors/ | CSS colors and light/dark palettes - Epic CSS | Use Epic CSS semantic color utilities and customize eight Sass palette values. |

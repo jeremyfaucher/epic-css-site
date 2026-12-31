@@ -5,3 +5,12 @@
 {%- endif %}
 <meta name="description" content="{{ description | escape }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url | escape }}">
+{% if ogImage %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ (seoTitle or title) | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | escape }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImage | escape }}">
+<meta property="og:image:alt" content="{{ ogImageAlt | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}

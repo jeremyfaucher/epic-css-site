@@ -1,11 +1,60 @@
 ---
 layout: 'base.njk'
 tag: 11ty-page
-title: Eleventy blog starter theme
-description: Start an Eleventy blog with Epic CSS utilities, responsive layouts, and customizable Sass colors. Preview the theme and follow the setup guide.
+title: 11ty Theme
+seoTitle: "11ty Theme: Eleventy blog starter"
+description: Start an Eleventy blog with Epic CSS utilities, responsive layouts, and customizable Sass colors. Preview the 11ty Theme and follow the setup guide.
 ---
-<article>
-<h1 class="fs-37 lh-37 mb-24">Epic CSS Eleventy blog starter theme</h1>
+<article class="starter-theme">
+  <div class="grid grid-md-1fr-1fr items-center gap-40 mb-64">
+    <header>
+      <p class="fs-16 fw-600 clr-secondary mb-8">Eleventy blog starter</p>
+      <h1 class="fs-50 lh-50 mb-16">11ty Theme</h1>
+      <p class="fs-20 mb-24">Start a static blog with Eleventy and Epic CSS. Write posts in Markdown and make the responsive layouts and colors your own with Sass.</p>
+      <div class="flex flex-wrap gap-12">
+        <a class="btn btn-primary" href="https://epic-css-11ty-theme.netlify.app/" target="_blank" rel="noopener">View live demo</a>
+        <a class="btn btn-secondary" href="https://github.com/jeremyfaucher/epic-css-11ty-theme">View on GitHub</a>
+      </div>
+    </header>
+    <section class="clr-secondary-bg border-r-24 p-24" aria-labelledby="starter-quick-start">
+      <h2 class="fs-24 lh-32 mb-8" id="starter-quick-start">Quick start</h2>
+      <p class="fs-14 mt-0 mb-12">With Git and Node.js installed, run:</p>
+      <pre class="fs-14 mt-0 mb-12"><code class="language-bash">git clone https://github.com/jeremyfaucher/epic-css-11ty-theme.git
+cd epic-css-11ty-theme
+npm install
+npm run start</code></pre>
+      <p class="fs-14 m-0">Open <a href="http://localhost:8080/">localhost:8080</a> once Eleventy starts. The dev server reloads when you edit files.</p>
+    </section>
+  </div>
+
+  <section class="mb-64" aria-labelledby="starter-features">
+    <h2 class="fs-32 lh-32 mb-16" id="starter-features">What’s included</h2>
+    <ul class="grid grid-lg-1fr-1fr-1fr gap-24 list-none p-0 m-0">
+      <li class="clr-primary-bg border-r-24 p-24">
+        <h3 class="fs-20 lh-24 mb-8">A blog ready to write in</h3>
+        <p class="m-0">Start with a post listing, readable URLs, and title and description metadata for search.</p>
+      </li>
+      <li class="clr-primary-bg border-r-24 p-24">
+        <h3 class="fs-20 lh-24 mb-8">Responsive layouts</h3>
+        <p class="m-0">Pages adapt to small and large screens with Epic CSS Grid and Flexbox utilities.</p>
+      </li>
+      <li class="clr-primary-bg border-r-24 p-24">
+        <h3 class="fs-20 lh-24 mb-8">Sass you can customize</h3>
+        <p class="m-0">Adjust the palette and layout, then optionally build a stylesheet with only the utilities your project uses.</p>
+      </li>
+    </ul>
+    <p class="fs-16 mt-16 mb-0">See the demo’s <a href="https://pagespeed.web.dev/analysis/https-epic-css-11ty-theme-netlify-app/lzi2towjuf?form_factor=mobile" target="_blank" rel="noopener">Lighthouse report</a> and the <a href="https://eleventy-starters--speedlify.netlify.app/eleventy-starters/" target="_blank" rel="noopener">Eleventy starters leaderboard</a>.</p>
+  </section>
+
+  <section class="grid grid-md-1fr-1fr items-center gap-24 clr-secondary-bg border-r-24 p-24 mb-64" aria-labelledby="starter-walkthrough">
+    <div>
+      <h2 class="fs-32 lh-32 mb-12" id="starter-walkthrough">Video walkthrough</h2>
+      <p class="mt-0 mb-16">Take a closer look at the 11ty Theme and see how it uses Epic CSS.</p>
+      <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=S8_Dej5rRe4">Watch on YouTube</a>
+    </div>
+    <iframe class="w-100 border-r-16" width="560" height="315" src="https://www.youtube.com/embed/S8_Dej5rRe4" title="11ty Theme video walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </section>
+
 {% markdown %}
   {%- include "doc-11ty-theme.md" -%}
 {% endmarkdown %}

@@ -1,54 +1,103 @@
-# Site-first release workflow
+# Epic CSS release and deployment
 
-During feature/fix work, add consumer-facing notes to the library's planned
-Unreleased section immediately, then sync the site copy. Keep package and lockfile
-versions unchanged until release preparation is explicitly requested. An upcoming
-version has no release date and is not a publication. Independent theme versions
-remain separate. These release steps are not standing authorization to commit,
-tag, publish or deploy.
+Develop and verify shared Sass in the workshop first. Release the package
+before deploying a site or starter that needs the new version. These are
+separate Git repositories. The website app version, the 11ty Theme version and
+each static HTML theme's own version are not the framework version.
 
-1. Develop and validate the Epic CSS site with `npm run validate`, review/commit/push its `main`.
-2. Netlify builds with Node 22, `npm run build`, output `_site`. After deployment, run `npm run verify:production`: it checks the exact published site HEAD, the docs topic routes, existing site routes, and all eight palette values. Visually review changed layouts/interactions too.
-3. Port verified shared source and relevant usage docs into `jeremyfaucher/epic-css`. Keep consumer palettes separate from library defaults. Record each feature/fix as it happens under `## [Unreleased]` in the library's `CHANGELOG.md`, adding a planned version only when agreed (see its README "Release notes"). Run package tests, inspect the pack contents, and test a candidate in a disposable consumer. Commit/push only reviewed source; preserve unrelated working edits.
-4. Only when release preparation is explicitly requested, rename the Unreleased heading to `## [X.Y.Z] - YYYY-MM-DD` (the actual UTC release date), add a new empty `## [Unreleased]` heading, with the next target only if agreed, and update the link definitions (`[X.Y.Z]` to the release tag, `[Unreleased]` to compare from the new tag). Commit this with the version bump. Then run `npm run changelog:sync` and `npm run validate` here and commit the synced `CHANGELOG.md`.
-5. The **user creates/publishes the GitHub release** for the reviewed package version. The assistant does not create another release or run a local publish as part of consumer updates.
-6. The library's `.github/workflows/npm-publish.yml` runs Node 22 tests, then publishes using npm 11 and OIDC trusted publishing. Check both jobs succeeded and confirm the published version/artifact.
-7. Install the actual published version in the starter and site through the approved configured registry, review manifest/lockfile changes, verify palette overrides and the full filtered build, then commit/push. Do not substitute a local candidate for published-artifact verification. Re-run the site's production gate after its deployment; it checks that `/docs/changelog/` shows the latest release.
+## Before approval
 
-## Trusted publisher configuration
+1. Stop or isolate local watchers. Check shared Sass against the package source
+   and review package-owned Sass entry points, Node tools and tests independently.
+   The npm changelog is authoritative; mirror it with `npm run changelog:sync`.
+   A planned version stays under `Unreleased` until there is an actual UTC
+   release date. Keep the framework package and lock root versions together.
+2. Run package tests, build versioned CSS, and inspect `npm pack --dry-run` and
+   the archive for the authoritative library-root ISC `LICENSE`. Verify that
+   the notice is in the archive unchanged, then verify the locally packed tarball
+   in clean disposable consumers on Node 22. Run site `npm run validate` and
+   `npm run build`; check the starter's full/filter/site sequence and palettes
+   with its intended Eleventy version. Reusing an existing `node_modules` is a
+   compatibility check, not a clean-install gate. Review Quality's P0/P1
+   decisions and evidence before publishing. If network policy blocks a clean
+   install, leave the gate open and arrange verification in an approved
+   environment; do not override the registry policy.
+3. Verify any standalone HTML download with the build and ZIP checks in
+   [THEMES.md](THEMES.md). `theme.json` is the source for compatibility, demo,
+   and ZIP routing. Check that the download and hosted assets include the
+   verified license notice for the bundled framework before publication.
+   Keep a validated ZIP pinned to its tested framework; do not overwrite a
+   versioned ZIP or update `epicCssVersion` without repackaging and testing.
+   Do not infer the theme's version from the framework's version.
+4. Record the current npm dist-tags, release SHAs, Netlify deploys, and ZIP
+   hashes. Review the intended commit boundaries and `git status` in each repo.
+   Confirm an approved registry path for consuming the public package after
+   publication and have the maintainers verify GitHub release, npm trusted
+   publisher and Netlify permissions. Obtain approval before any commit, push,
+   tag, public release, upload, or deployment.
 
-The npm trusted publisher must match exactly:
+## Publication order
 
-- GitHub owner: `jeremyfaucher`
-- Repository: `epic-css`
-- Workflow filename: `npm-publish.yml`
-- Permission: **Allow npm publish**, not staging-only permission
+1. **Framework.** Finalize the dated library changelog, compare and tag links
+   (`v1.0.1` for framework 1.0.1), and rerun the gates on the final source and
+   package contents. Commit and push only approved changes to
+   `jeremyfaucher/epic-css`. The authorized maintainer publishes the GitHub release for the
+   reviewed commit. `.github/workflows/npm-publish.yml` runs Node 22 tests and
+   then npm 11 publishing with OIDC. The configured trusted publisher must be
+   `jeremyfaucher/epic-css`, workflow `npm-publish.yml`, with **Allow npm
+   publish**, not staging-only permission. Verify both jobs and compare the
+   public artifact's version, integrity and dist-tag in an approved environment.
+   Do not use the installation mirror as a publish target or bypass registry
+   controls if it has not caught up. Use the packed candidate for restricted
+   workstation checks and approved hosted CI for public registry verification.
+2. **Consumers.** From each consumer run `npm install epic-css@<version>
+   --save-exact` against an approved registry that returns the public artifact.
+   Commit the manifest and lockfile together only after a fresh `npm ci`
+   verifies the expected version and integrity. Reject local `file:` or
+   tarball-path dependencies in release commits. The starter repository's
+   `published-package.yml` is a manual **verification** workflow: pass the
+   explicit release version. It uploads `_site` for review; it does not deploy.
+   Also verify the actual committed lock with a clean build. Check Harbor
+   `.clr-primary` (`#4f9eea`) and `.clr-body-bg` (`#0f172a`), home, blog,
+   categories and a post. The live starter demo is the Netlify site
+   `epic-css-11ty-theme` linked to the starter repository. Confirm its production
+   branch and dashboard build/publish settings before pushing; the checked-in
+   starter config does not specify those settings. A starter tag/release uses
+   the independently approved theme version, not the npm tag.
+3. **CDN, if included.** The library's `build/<version>.css` and matching map
+   are separate CDN artifacts, not included in the npm tarball. Do not add a
+   version to the installation examples or a changelog `-cdn` link until the
+   approved upload owner publishes it and CSS and map URLs are verified. No
+   current upload workflow is tracked. An npm/site release can retain its
+   existing versioned CDN examples without claiming a new CDN version.
+4. **Website and HTML downloads.** Sync the final changelog and validate the
+   exact site commit, with the verified npm lock and approved catalog/ZIPs.
+   Production is Netlify `cdn-epic-css`, site ID
+   `76ae57fc-00f3-460c-bf44-f2cc8458f1c4`, linked to
+   `jeremyfaucher/epic-css-site` `main`, serving `https://epiccss.com/`. Netlify
+   builds with Node 22, `npm run build`, and `_site`. Before pushing to `main`,
+   confirm this automatic production trigger. Afterward run
+   `npm run verify:production -- <full-site-commit>` and check the exact SHA,
+   changelog, installation, 11ty Theme, catalog, product, demo, SEO/sitemap, and
+   downloaded ZIP checksum and offline behavior. Record the website deploy ID
+   and any independently approved release records.
 
-The workflow triggers on `release: published`, grants `contents: read` and `id-token: write`, runs `npm ci` and `npm test`, then installs npm 11 and runs `npm publish`. The initial staging-only permission caused E403; allowing npm publish resolved it. The user confirmed successful publication of 0.14.1. No local npm token/login or new package release is needed merely to update consumers.
+## Stop and recover
 
-## Consumer update commands
-
-Once the approved registry exposes the released version, run inside each consumer:
-
-```sh
-npm install epic-css@0.14.1 --save-exact
-node -p "require('./node_modules/epic-css/package.json').version"
-node node_modules/epic-css/test/palette.cjs
-npm run validate
-```
-
-Also verify the starter's compiled `.clr-primary` is `#4f9eea` and `.clr-body-bg` is `#0f172a`, then preview affected pages. Review the lockfile's version, resolved artifact and integrity before committing. Keep existing user content and generated CSS edits out of the upgrade commit. The regression command tests library defaults/overrides; the consumer build separately checks its integration.
-
-## Approved registry availability
-
-This machine installs through `https://packagefeedproxy.microsoft.io/npm/`. Direct npm registry access is blocked by organizational policy; do not bypass it, weaken TLS, or attempt alternative routing. The configured proxy currently returns E404/ETARGET for `epic-css@0.14.1`, including with a fresh local metadata cache. Ask the registry administrators to expose/refresh the already published version, then repeat the consumer update. A browser npm login will not fix mirror availability. Do not fabricate a lockfile or pin an unavailable artifact.
-
-The earlier locally packed 0.14.1 candidate passed all 15 starter pages and palette tests. That remains candidate validation, not a test of the final newly published artifact. The actual starter upgrade is pending registry availability; its manifest and lockfile remain unchanged after the failed installation.
-
-## Hosting and daily commands
-
-Production is Netlify site `cdn-epic-css`, ID `76ae57fc-00f3-460c-bf44-f2cc8458f1c4`, linked to the site repository's `main`, serving `https://epiccss.com/`. Git-driven deployment and the production gate have been verified. The historical site name does not mean it is only a CDN. Direct Netlify CLI login is unnecessary for this path.
-
-Use `npm start` for development, `npm run build` for Sass/filter/Eleventy, and `npm run validate` for temporary output with restored CSS. Stop watchers first. `build-production` is the legacy Eleventy-only command. The aggregate `node validate.cjs` is a local convenience outside these repositories.
-
-The class filter uses literal source attributes and substring matching; preview dynamic classes and responsive layouts after filtering. Palettes are compile-time Sass values. The CDN remains a separate release surface with no verified upload configuration here. When versioned CDN assets exist, add `[X.Y.Z-cdn]: https://…` definitions to the library changelog so the site's changelog links each release to its stylesheet; keep the definitions for retained older versions.
+- **npm:** An existing npm version cannot be replaced with new bytes. Stop
+  downstream deployment if verification fails. If npm reports that a version
+  was previously published, do not retry the same version or move its Git tag.
+  Verify the existing public artifact's integrity, license, and dist-tag in an
+  approved environment. Resume only if the existing artifact matches the
+  reviewed package and is installable; otherwise agree on a new version.
+  Roll back consumer pins if they already changed, and
+  have the authorized npm maintainer evaluate restoring the previous dist-tag
+  or deprecating the affected version. Use a new patch and revalidate a fix.
+- **Starter and website:** Restore the previous verified Netlify deploy via the
+  hosting owner. Reconcile Git with a reviewed revert or follow-up commit so the
+  next build cannot redeploy the defect. Rerun the production gate with the
+  recovered SHA and verify the previously published routes.
+- **CDN and ZIP:** Leave immutable versioned artifacts intact. Restore the last
+  verified installer/catalog links or redeploy the previous site. Approve a
+  new artifact version if file content has to change; verify its checksum
+  before updating links.

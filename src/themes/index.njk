@@ -1,0 +1,22 @@
+---
+layout: base.njk
+tag: themes-page
+title: AI-Ready HTML Themes
+description: Download static Epic CSS website themes you can edit by hand or with AI and deploy on any static host.
+eleventyComputed:
+  ogImage: "{{ themes[0].demo }}{{ themes[0].preview.file }}"
+  ogImageAlt: "{{ themes[0].preview.alt }}"
+---
+<h1 class="fs-50 lh-50 mb-16">AI-Ready HTML Themes</h1>
+<p class="fs-20 mb-40">Edit by hand or with AI. Deploy anywhere. No build required to get started.</p>
+<div class="grid grid-md-1fr-1fr gap-24">
+{% for theme in themes %}
+  <article class="clr-secondary-bg border-r-24 p-24">
+    <img class="w-100 border-r-16" src="{{ theme.demo }}{{ theme.preview.file }}" width="800" height="1000" alt="{{ theme.preview.alt }}">
+    <p class="fs-14 clr-secondary mb-8">{{ theme.category.name }} · {{ theme.style.name }}</p>
+    <h2 class="fs-29 lh-29"><a href="/themes/{{ theme.id }}/">{{ theme.name }}</a></h2>
+    <p>{{ theme.description }}</p>
+    <a class="btn btn-secondary" href="{{ theme.demo }}">Open {{ theme.name }} demo</a>
+  </article>
+{% endfor %}
+</div>

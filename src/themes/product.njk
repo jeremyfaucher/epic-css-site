@@ -1,0 +1,43 @@
+---
+layout: base.njk
+tag: themes-page
+pagination:
+  data: themes
+  size: 1
+  alias: theme
+  addAllPagesToCollections: true
+permalink: "/themes/{{ theme.id }}/"
+eleventyComputed:
+  title: "{{ theme.name }}"
+  seoTitle: "{{ theme.name }} HTML theme"
+  description: "{{ theme.description }} Download the static Epic CSS theme and customize it without a build."
+  ogImage: "{{ theme.demo }}{{ theme.preview.file }}"
+  ogImageAlt: "{{ theme.preview.alt }}"
+---
+<nav aria-label="Breadcrumb" class="mb-16"><a href="/themes/">Themes</a> / <span aria-current="page">{{ theme.name }}</span></nav>
+<div class="grid grid-md-1fr-1fr items-center gap-40 mb-56">
+  <div>
+    <p class="fs-14 clr-secondary">{{ theme.category.name }} · {{ theme.style.name }}</p>
+    <h1 class="fs-50 lh-50 mb-16">{{ theme.name }}</h1>
+    <p>{{ theme.description }}</p>
+    <p class="fs-14">Theme {{ theme.version }} · Epic CSS {{ theme.epicCssVersion }}</p>
+    <div class="flex flex-wrap gap-12"><a class="btn btn-primary" href="{{ theme.download }}" download>Download ZIP</a> <a class="btn btn-secondary" href="{{ theme.demo }}">View live demo</a></div>
+  </div>
+  <img class="w-100 border-r-24" src="{{ theme.demo }}{{ theme.preview.file }}" width="800" height="1000" alt="{{ theme.preview.alt }}">
+</div>
+<div class="grid grid-md-1fr-1fr gap-40">
+  <section aria-labelledby="included-title">
+    <h2 class="fs-29 lh-29 mb-12" id="included-title">What’s included</h2>
+    <ul>{% for feature in theme.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+    <p>The ZIP contains readable HTML, compiled Epic CSS, local images, and <code>CONTENT.md</code> and <code>AGENTS.md</code> for authoring. The demo depicts a fictional bakery.</p>
+    <p>Semantic landmarks, visible focus, and wrapping navigation are built in. Test accessibility again after changing content or colors.</p>
+  </section>
+  <section aria-labelledby="customize-title">
+    <h2 class="fs-29 lh-29 mb-12" id="customize-title">Customize your copy</h2>
+    <ol>
+      <li><strong>Content.</strong> Edit the HTML or give an agent your content brief. Replace fictional business details and images before deploying.</li>
+      <li><strong>Design.</strong> Use the shipped utilities and edit <code>assets/css/theme.css</code>. Existing styles work without a build.</li>
+      <li><strong>Development.</strong> Rebuild with Sass only when adding generated utilities or changing the Epic CSS source or configuration. See the included README.</li>
+    </ol>
+  </section>
+</div>

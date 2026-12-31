@@ -71,7 +71,35 @@ function checkTheme(output, css) {
   assert(menu.is('[hidden]'));
   assert.equal(menu.next().attr('id'), menu.attr('aria-controls'), 'Menu precedes the links it controls');
   assert.equal(headerNav.children().last().attr('data-theme-toggle'), '', 'Toggle is the separate right-hand flex item');
-  assert.equal(headerNav.find('ul a').length, 5, 'All existing navigation links retained');
+  assert.deepEqual(headerNav.find('ul a').map((_, link) => link.attribs.href).get(),
+    ['/', '/docs/installation/', '/docs/', '/ui/', '/11ty-theme/', '/themes/']);
+  const themesMenu = headerNav.find('details[data-nav-menu]');
+  assert.equal(themesMenu.children('summary').text(), 'Themes', 'Themes is one shared category');
+  assert.deepEqual(themesMenu.find('a').map((_, link) => [[link.attribs.href, home(link).text()]]).get(),
+    [['/11ty-theme/', '11ty Theme'], ['/themes/', 'AI-Ready HTML Themes']]);
+  const offerings = home('#home-themes-heading').closest('section');
+  assert.equal(offerings.find('article').length, 2, 'Both theme offerings have equal homepage cards');
+  assert.deepEqual(offerings.find('article a.btn').map((_, link) => link.attribs.href).get(), ['/11ty-theme/', '/themes/']);
+  const starter = cheerio.load(fs.readFileSync(path.join(output, '11ty-theme/index.html'), 'utf8'));
+  const catalog = cheerio.load(fs.readFileSync(path.join(output, 'themes/index.html'), 'utf8'));
+  for (const [page, current] of [[starter, '/11ty-theme/'], [catalog, '/themes/']]) {
+    assert(page('details[data-nav-menu] > summary').hasClass('active'), current + ' marks the Themes category');
+    assert.equal(page('details[data-nav-menu] a[aria-current="page"]').attr('href'), current);
+  }
+  const quickStart = starter('#starter-quick-start').closest('section');
+  assert.deepEqual(quickStart.find('pre > code').text().trim().split('\n'), [
+    'git clone https://github.com/jeremyfaucher/epic-css-11ty-theme.git',
+    'cd epic-css-11ty-theme',
+    'npm install',
+    'npm run start'
+  ], 'Starter quick start can be copied without styling text or mismatched directory names');
+  const walkthrough = starter('#starter-walkthrough').closest('section');
+  const player = walkthrough.find('iframe');
+  assert(player.attr('title')?.trim(), 'The video player has an accessible title');
+  assert.equal(player.attr('loading'), 'lazy');
+  const videoId = new URL(player.attr('src')).pathname.split('/').pop();
+  assert.equal(new URL(walkthrough.find('a').attr('href')).searchParams.get('v'), videoId,
+    'The walkthrough remains reachable outside of the embedded player');
   for (const name of ['btn', 'clr-secondary', 'py-4', 'px-8']) assert(toggle.hasClass(name));
   assert(!toggle.hasClass('btn-secondary'), 'Compact toggle has no filled palette surface');
   assert.equal(declarations(css, '.py-4')['padding-top'], '0.25rem');

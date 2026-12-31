@@ -7,6 +7,10 @@ const { minify } = require("terser");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const markdownIt = require("markdown-it");
 const sass = require("sass");
+const fs = require('node:fs');
+const path = require('node:path');
+const themeRegistry = require('./src/_data/themes');
+const site = require('./src/_data/site.json');
 const highlightCode = require("./scripts/highlight-code.cjs");
 const isIndexablePage = item => item.url && item.outputPath &&
   item.outputPath.endsWith('.html') && item.url !== '/404.html' &&
@@ -19,15 +23,17 @@ module.exports = function(eleventyConfig) {
     const groups = [
       { title: "Site", pages: [] },
       { title: "Documentation", pages: [] },
-      { title: "UI library", pages: [] }
+      { title: "UI library", pages: [] },
+      { title: "Themes", pages: [] }
     ];
     for (const item of collectionApi.getAll()) {
       if (!isIndexablePage(item)) continue;
-      const title = item.url === "/" ? "Home" : item.url === "/11ty-theme/" ? "11ty theme" :
+      const title = item.url === "/" ? "Home" :
         item.url === "/ui/" ? "UI library" :
         item.data.title || item.url.split("/").filter(Boolean).pop().replaceAll("-", " ");
       const group = item.url.startsWith("/docs/") ? groups[1] :
-        item.url.startsWith("/ui/") ? groups[2] : groups[0];
+        item.url.startsWith("/ui/") ? groups[2] :
+        item.url.startsWith('/themes/') || item.url === "/11ty-theme/" ? groups[3] : groups[0];
       group.pages.push({ url: item.url, title });
     }
     for (const group of groups) {
@@ -43,6 +49,14 @@ module.exports = function(eleventyConfig) {
     new CleanCSS({}).minify(sass.compile("src/site-styles/index.scss").css).styles);
   eleventyConfig.addShortcode("codeStyles", () =>
     new CleanCSS({}).minify(sass.compile("src/site-styles/_code.scss").css).styles);
+  for (const theme of themeRegistry()) {
+    eleventyConfig.addPassthroughCopy({ [`themes/${theme.id}/assets`]: `${theme.demo.slice(1)}assets` });
+  }
+  eleventyConfig.addWatchTarget('./themes/');
+  eleventyConfig.addShortcode('themeDemo', theme => {
+    const html = fs.readFileSync(path.join(__dirname, 'themes', theme.id, 'index.html'), 'utf8');
+    return html.replace('</head>', `  <meta name="robots" content="noindex">\n  <link rel="canonical" href="${site.url}${theme.demo}">\n</head>`);
+  });
   eleventyConfig.addTransform("highlightCode", function(content) {
     return this.outputPath && this.outputPath.endsWith(".html") ? highlightCode(content) : content;
   });

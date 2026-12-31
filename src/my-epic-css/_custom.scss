@@ -115,6 +115,68 @@ $clr-white: map-get($default-colors, "white");
 // ============================================================================
 [data-theme-toggle][hidden] { display: none; }
 
+// Site header Themes group: a native disclosure that drops down on wide screens
+// and expands inline inside the open mobile navigation panel.
+.nav-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  list-style: none;
+  cursor: pointer;
+}
+.nav-menu > summary::-webkit-details-marker { display: none; }
+.nav-menu > summary::after {
+  content: "";
+  width: .4em;
+  height: .4em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+.nav-menu[open] > summary::after { transform: translateY(25%) rotate(-135deg); }
+.nav-menu > summary:hover { color: var(--clr-primary, #{$clr-primary}); }
+.nav-menu > summary.active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: $mobile-nav-breakpoint + 1px) {
+  .nav-menu { position: relative; }
+  .nav-menu-links {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    z-index: 10;
+    min-width: 12rem;
+    padding: .5rem;
+    border: 1px solid var(--clr-secondary, #{$clr-secondary});
+    border-radius: .65rem;
+    background: var(--clr-body-bg, #{$clr-body-bg});
+    box-shadow: 0 10px 25px #0003;
+  }
+  .nav-menu-links a { display: block; padding: .5rem; }
+}
+
+@media (max-width: $mobile-nav-breakpoint) {
+  .nav-menu > summary {
+    min-height: 44px;
+    padding-inline: .45rem;
+  }
+  .nav-menu-links { padding-left: 1rem; }
+}
+
+.starter-theme pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.starter-theme iframe {
+  display: block;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+}
+
 // ============================================================================
 // SAVED ORIGINAL PALETTE REFERENCES — intentionally retained
 // Active presets adjust some accents for readable text/surface combinations.

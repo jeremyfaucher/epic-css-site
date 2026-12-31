@@ -16,8 +16,8 @@ function value(css, selector, property) {
   let found;
   css.walkRules(selector, rule => rule.walkDecls(property, decl => { found = decl.value; }));
   assert.ok(found, `Missing ${selector} { ${property} }`);
-  // CleanCSS shortens colors such as #ffffff to #fff.
-  return found.replace(/#([a-f0-9]{3})(?![a-f0-9])/gi,
+  // CleanCSS drops comma spacing and shortens colors such as #ffffff to #fff.
+  return found.replace(/\s*,\s*/g, ',').replace(/#([a-f0-9]{3})(?![a-f0-9])/gi,
     (_, digits) => '#' + [...digits].map(digit => digit + digit).join('')).toLowerCase();
 }
 
@@ -60,13 +60,13 @@ async function main() {
   assert.ok(home('pre code.language-html .token').length, 'Homepage code is not highlighted');
   assert.ok(docs('pre code.language-html .token').length, 'Docs examples are not highlighted');
   assert.ok(docs('#colors').text().includes('Colors and palettes'));
-  assert.ok(docs('.clr-primary-bg .clr-primary').length, 'Missing primary callout');
-  assert.ok(docs('.clr-secondary-bg .clr-secondary').length, 'Missing secondary callout');
+  assert.ok(docs('article .clr-primary-bg.clr-primary').length, 'Missing primary palette swatch');
+  assert.ok(docs('article .clr-secondary-bg.clr-secondary').length, 'Missing secondary palette swatch');
   const live = postcss.parse(docs('head style').text());
   const local = postcss.parse(sass.compile('src/my-epic-css/index.scss').css);
   for (const [selector, property] of [
     ['body', 'color'], ['.clr-body-bg', 'background-color'],
-    ['.clr-primary', 'color'], ['main a.clr-underline:hover', 'color'],
+    ['.clr-primary', 'color'], ['a.clr-underline:hover', 'color'],
     ['.clr-primary-bg', 'background'], ['.clr-secondary', 'color'],
     ['.clr-secondary-bg', 'background'], ['.clr-white', 'color'],
   ]) assert.equal(value(live, selector, property), value(local, selector, property), `Production differs: ${selector}`);

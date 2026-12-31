@@ -8,7 +8,10 @@ const site = require('../src/_data/site.json');
 module.exports = function checkSeo(output, pages) {
   assert.equal(site.url, 'https://epiccss.com');
   const html = pages.filter(page => page.outputPath.endsWith('.html'));
-  const publicPages = html.filter(page => page.url !== '/404.html');
+  const publicPages = html.filter(page => {
+    const $ = cheerio.load(fs.readFileSync(page.outputPath, 'utf8'));
+    return page.url !== '/404.html' && !/\b(?:noindex|none)\b/i.test($('meta[name="robots"]').attr('content') || '');
+  });
   const titles = new Set(), descriptions = new Set(), graph = new Map();
   for (const page of publicPages) {
     const $ = cheerio.load(fs.readFileSync(page.outputPath, 'utf8'));
