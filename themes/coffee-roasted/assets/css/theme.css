@@ -1,0 +1,54 @@
+/* Roasted Coffee brand tokens. Edit these first; Epic CSS roles below follow them. */
+:root {
+  --paper: #f5eee2;     /* page background, warm cream */
+  --ink: #2e2119;       /* body text, espresso brown */
+  --accent: #3e4e36;    /* muted green: buttons, links, labels */
+  --on-accent: #fffaf1; /* text on --accent */
+  --soft: #e4e8d9;      /* pale sage section background */
+  --crema: #ecdfcb;     /* warm card background */
+  --line: #aa9683;      /* rules and borders */
+  --focus: #8a421e;     /* keyboard focus ring */
+  --clr-body: var(--ink);
+  --clr-body-bg: var(--paper);
+  --clr-primary: var(--accent);
+  --clr-secondary: var(--ink);
+  --btn-primary-bg: var(--accent);
+  --clr-white: var(--on-accent);
+}
+body { background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.6; }
+.wrapper { padding-inline: clamp(1rem, 4vw, 3rem); }
+a { color: inherit; text-underline-offset: .22em; overflow-wrap: anywhere; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; transform: translateY(-160%); background: var(--paper); padding: .5rem 1rem; }
+.skip-link:focus { transform: none; }
+.masthead { border-bottom: 1px solid var(--line); padding-block: .5rem; }
+nav a, footer li a { display: inline-flex; min-height: 44px; align-items: center; }
+.wordmark { font-weight: 850; font-size: 1.5rem; letter-spacing: -.075em; text-decoration: none; }
+.wordmark span, .eyebrow, h1 em, .price { color: var(--accent); }
+.eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.05em; line-height: 1.04; }
+h1 { font-size: clamp(3rem, 7vw, 6.25rem); margin-block: .2em; }
+h2 { font-size: clamp(2.3rem, 5vw, 4.25rem); margin-block: .2em .5em; }
+h3 { font-size: 1.15rem; margin-block: 0 .45rem; }
+.hero { background: var(--soft); padding-block: clamp(2rem, 6vw, 5rem); }
+.hero-copy > p:not(.eyebrow) { max-width: 36ch; font-size: 1.15rem; }
+img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 4px; }
+.hero-photo img, .seasonal-photo img { aspect-ratio: 5 / 4; }
+.hero-photo figcaption { margin-top: .5rem; }
+.signature-photo img, .space-photo img { aspect-ratio: 4 / 5; }
+.section { padding-block: clamp(3rem, 8vw, 7rem); }
+.story, .footer { background: var(--soft); }
+.signatures li { border-top: 1px solid var(--line); padding-top: 1rem; }
+.signatures h3 { display: flex; justify-content: space-between; gap: 1rem; font: 400 1.6rem Georgia, serif; }
+.signatures p { margin: 0; max-width: 52ch; }
+.menu-section, .seasonal-card { background: var(--crema); }
+.menu-list { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem 0; }
+.menu-list dt, .menu-list dd { border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+.menu-list dd { margin: 0; padding-left: .75rem; white-space: nowrap; text-align: end; font-variant-numeric: tabular-nums; }
+/* Epic CSS list-none targets ul only; reset the ordered lists here. */
+ol.list-none { list-style: none; }
+.steps li { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.seasonal-card { padding: 1.5rem; border-radius: 4px; }
+.features li::before { content: "— "; color: var(--accent); }
+.visit address { font-style: normal; margin-bottom: 1rem; }
+.menu-note, .fine { font-size: .875rem; }

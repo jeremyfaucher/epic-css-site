@@ -1,0 +1,13 @@
+{
+  "id": "coffee-roasted",
+  "name": "Roasted Coffee",
+  "description": "A warm neighborhood coffee bar with an editorial menu, small-batch roasting story, and practical visit and pickup details.",
+  "category": { "id": "coffee-shops", "name": "Coffee Shops" },
+  "style": { "id": "warm-contemporary", "name": "Warm contemporary minimalist" },
+  "epicCssVersion": "1.0.1",
+  "version": "1.0.0",
+  "features": ["Signature drinks and three-category priced menu", "Sourcing and roasting story", "Seasonal pastry case and limited-time offer", "Hours, location and call or email pickup ordering", "Five local editorial photos", "AI customization guide for menus, prices and seasons"],
+  "preview": { "file": "assets/images/bar.jpg", "alt": "Morning light at an oak espresso counter", "width": 510, "height": 766 },
+  "demo": "/themes/demos/coffee-roasted/",
+  "download": "/assets/downloads/coffee-roasted-1.0.0.zip"
+}

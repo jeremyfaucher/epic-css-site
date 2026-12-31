@@ -4,6 +4,14 @@ Put each static theme in `themes/<id>/`. Its `index.html` and `assets/` are the 
 
 `theme.json` is the registry record. Record `id`, `name`, `description`, `category` and `style` as `{id,name}` pairs, `epicCssVersion`, independent theme `version`, `features`, `preview` with local `file` and `alt`, `demo` as `/themes/demos/<id>/`, and `download` as a versioned ZIP path. Eleventy builds product and demo routes from those records. Add category pages only when there is useful category-specific content. The demo inherits its HTML from the static source and receives `noindex` while the site product appears in the sitemap.
 
+For previews that differ from the original 800 × 1000 image format, record the
+intrinsic `width` and `height` in `preview`. Keep demo content and real business
+details out of the registry; the registry describes the catalog product.
+
+Confirm redistribution terms for the theme and its bundled images before
+publication. Include their approved notices under `assets/` so they ship in
+both the download and the hosted demo, separately from the Epic CSS notice.
+
 The website's npm dependency does not change a theme's bundled CSS. Keep
 `epicCssVersion` on the tested bundle until a replacement is rebuilt and passes
 the same offline, hosted, and customization checks. If a published download

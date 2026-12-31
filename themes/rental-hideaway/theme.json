@@ -1,0 +1,13 @@
+{
+  "id": "rental-hideaway",
+  "name": "The Hideaway",
+  "description": "A photo-led woodland retreat with a property gallery, guest guide, and reservation links you can connect to your own listing.",
+  "category": { "id": "vacation-rentals", "name": "Vacation Rentals" },
+  "style": { "id": "woodland-modern", "name": "Natural boutique retreat" },
+  "epicCssVersion": "1.0.1",
+  "version": "1.0.0",
+  "features": ["Panoramic hero and captioned photo gallery", "Capacity, indoor and outdoor spaces, and amenities", "Nearby experiences and location overview", "Accessible example rates table", "Guest guide, house rules and no-JavaScript FAQ", "Airbnb, Vrbo, direct-booking and email inquiry links"],
+  "preview": { "file": "assets/images/cabin-wide.jpg", "alt": "A warmly lit cedar cabin among tall firs at dusk", "width": 1600, "height": 800 },
+  "demo": "/themes/demos/rental-hideaway/",
+  "download": "/assets/downloads/rental-hideaway-1.0.0.zip"
+}

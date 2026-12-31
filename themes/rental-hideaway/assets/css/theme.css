@@ -1,0 +1,73 @@
+/* The Hideaway brand tokens. Edit these first; Epic CSS roles below follow them. */
+:root {
+  --paper: #f5f0e7;     /* page background, warm linen */
+  --ink: #282d25;       /* body text */
+  --forest: #263a31;    /* dark sections and primary buttons */
+  --on-forest: #fffbf2; /* text on --forest */
+  --accent: #55422c;    /* earth-brown labels and numbers */
+  --soft: #e6e9df;      /* pale moss section background */
+  --line: #9c9b8b;      /* rules and borders */
+  --focus: #a64b18;     /* keyboard focus ring on light sections */
+  --clr-body: var(--ink);
+  --clr-body-bg: var(--paper);
+  --clr-primary: var(--forest);
+  --clr-secondary: var(--ink);
+  --btn-primary-bg: var(--forest);
+  --clr-white: var(--on-forest);
+}
+body { background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.65; }
+.wrapper { padding-inline: clamp(1rem, 5vw, 4rem); }
+a { color: inherit; text-underline-offset: .22em; overflow-wrap: anywhere; }
+:is(a, summary, .table-scroll):focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; transform: translateY(-160%); background: var(--paper); padding: .5rem 1rem; }
+.skip-link:focus { transform: none; }
+.masthead { padding-block: .5rem; }
+nav a, footer li a { display: inline-flex; min-height: 44px; align-items: center; }
+.nav-cta { font-weight: 700; }
+.wordmark { font: 1.6rem Georgia, serif; text-decoration: none; }
+.eyebrow { font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.03; }
+h1 { font-size: clamp(3rem, 8vw, 7.5rem); margin-block: .2em; }
+h2 { font-size: clamp(2.3rem, 5vw, 4.75rem); margin-block: .15em .5em; }
+h3 { font-family: Georgia, serif; font-size: 1.4rem; font-weight: 400; margin-block: 0 .45rem; }
+.lede, .hero-lede { font: 1.35rem/1.45 Georgia, serif; }
+.hero-lede { max-width: 34ch; }
+img { display: block; width: 100%; height: auto; object-fit: cover; }
+.section { padding-block: clamp(3rem, 8vw, 7rem); }
+
+.hero { position: relative; display: grid; min-height: clamp(30rem, 70vw, 50rem); align-items: end; isolation: isolate; }
+.hero > img { position: absolute; inset: 0; z-index: -2; height: 100%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #121b17 6%, #121b17d9 45%, transparent 95%); }
+.hero-copy { padding-block: 3rem; }
+/* Dark sections reverse the button and focus colors. */
+.hero, .reserve { background: var(--forest); color: var(--on-forest); --clr-body: var(--on-forest); --clr-primary: var(--on-forest); --btn-primary-bg: var(--on-forest); --clr-white: var(--forest); --clr-secondary: var(--on-forest); --focus: var(--on-forest); }
+
+.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.5rem; border-block: 1px solid var(--line); }
+.facts > div { padding: .8rem .35rem; text-align: center; }
+.facts dd { margin: 0; font: clamp(2rem, 4vw, 3.5rem) Georgia, serif; color: var(--accent); }
+.gallery-section, .amenities-section, .faq-section { background: var(--soft); }
+.gallery img { aspect-ratio: 4 / 3; }
+.gallery figcaption, .caption { margin-top: .5rem; color: var(--accent); font-size: .9rem; }
+.space-card { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.spaces, .arrival, .distances { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: .5rem 1.25rem; }
+.spaces dt, .arrival dt, .distances dt { font-weight: 650; }
+.spaces dd, .arrival dd, .distances dd { margin: 0; }
+.distances { align-self: end; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.ticks li { padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.experiences p { margin: 0; }
+.table-scroll { overflow-x: auto; }
+.rates { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rates caption { text-align: start; padding-bottom: .75rem; color: var(--accent); }
+.rates :is(th, td) { padding: .85rem .75rem .85rem 0; border-bottom: 1px solid var(--line); text-align: start; }
+.rates td { font: clamp(1.1rem, 3vw, 1.5rem) Georgia, serif; }
+details { border-bottom: 1px solid var(--line); }
+summary { padding: .8rem .2rem; cursor: pointer; font-weight: 650; }
+summary + p { padding-inline: .2rem; }
+.booking .btn { width: 100%; box-sizing: border-box; }
+.footer-line { border-top: 1px solid #fffbf255; }
+.fine { font-size: .875rem; }
+@media (min-width: 700px) {
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .booking { grid-template-columns: 1fr 1fr; }
+}
