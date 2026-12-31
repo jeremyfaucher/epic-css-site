@@ -101,3 +101,29 @@ each static HTML theme's own version are not the framework version.
   verified installer/catalog links or redeploy the previous site. Approve a
   new artifact version if file content has to change; verify its checksum
   before updating links.
+
+## Completed coordinated release: 1.0.1
+
+The first stable Epic CSS npm release is **1.0.1**. The requested 1.0.0
+GitHub release/tag remains, but npm rejected it because that version had
+already been used; public CI confirmed it is not installable. Do not retry or
+reuse 1.0.0.
+
+- Framework commit `1b238cf0127133cd745523961940edd40682c406`; GitHub release
+  [`v1.0.1`](https://github.com/jeremyfaucher/epic-css/releases/tag/v1.0.1).
+  [Trusted npm publish workflow](https://github.com/jeremyfaucher/epic-css/actions/runs/52873794618)
+  succeeded with OIDC provenance. Public package integrity:
+  `sha512-SQW0k0q2oaSYPGyAIcBsR/hwJ+xnSzsmiB5JDJWce5vPVgr0x3OF330VaMbTkNxWu5zym1CkUVBXKpG9p8rzDw==`.
+- Starter production `main`: `62d3e800bfbb82f0d68781a26e13b843b7947001`,
+  with exact public package lock and Eleventy 3.2.0. Hosted clean install,
+  Epic Build, Epic Light, production build, and Harbor palette checks passed.
+- Website production `main` at release verification:
+  `995f69d8e6b778e586d9253b9042eb8942d26208`. Hosted public-registry
+  installation, validation, build, SEO, and sitemap checks passed. The licensed
+  Artisan Bakery 1.0.0 ZIP is `475101` bytes with SHA-256
+  `B810D6EE367EB2F784F4EE964887B314271F1E16F03F683FCBCC2E57083188E5`.
+- Production routes for both Netlify sites and the Bakery download returned
+  HTTP 200; the deployed ZIP matched the tested bytes. Netlify's authenticated
+  site metadata API returned HTTP 401 in the verification environment, so
+  deploy IDs and Netlify-reported commit SHAs could not be retrieved. The CDN
+  1.0.1 CSS/map was not published; do not advertise those assets.
